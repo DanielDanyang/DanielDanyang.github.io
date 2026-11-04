@@ -10,6 +10,7 @@ export const GET: APIRoute = ({ site }) => {
 	const body = [
 		"User-agent: *",
 		"Allow: /",
+		"Disallow: /word-sync/",
 		"",
 		`Sitemap: ${sitemapUrl.href}`,
 		"",
