@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
-const API = 'https://word-sync-danyang.setsunadan.chatgpt.site/api/game';
-const STORAGE = 'word-sync:session:v1';
+const API = 'https://word-sync-danyang.netlify.app/api/game';
+const STORAGE = 'word-sync:session:netlify:v2';
 const seedPairs = [['蛋糕','功德'],['月亮','便利店'],['猫咪','宇宙'],['下雨','告白'],['加班','魔法'],['火锅','冒险'],['鲸鱼','情书'],['旅行','时光机']];
 let state = null, session = null, selected = null, stamp = '', mode = 'create', busy = false, polling = false, failures = 0;
 let timer = null, noticeTimer = null, renderKey = '', generationSince = 0;

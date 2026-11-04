@@ -7,10 +7,15 @@ menus, and sitemap do not link to it. The game uses `noindex,nofollow` and the
 site's robots.txt excludes this path. Anyone who receives a room invitation
 can join the second seat; this is invitation-only discovery, not a login wall.
 
-The API is hosted separately through Sites:
-`https://word-sync-danyang.setsunadan.chatgpt.site/api/game`.
-Source checkout: `../word-sync-backend` (a separate source repository).
-The Sites project ID is `appgprj_6aeae2e960408191a4f9ffa2f5249621`.
+The independent API is hosted on Netlify:
+`https://word-sync-danyang.netlify.app/api/game`.
+Source checkout: `../word-sync-netlify`.
+The Netlify project ID is `7edc1d6a-e9fb-4b3e-8233-1e0645a95731`.
+
+The original ChatGPT Sites backend blocked a real phone before requests
+reached the application. It has been replaced, including its room storage;
+create a fresh room after this migration. Browser sessions use a separate
+storage key so old identities do not attach to the replacement service.
 
 ## Behavior
 
@@ -27,13 +32,13 @@ The Sites project ID is `appgprj_6aeae2e960408191a4f9ffa2f5249621`.
 
 ## Runtime and limits
 
-D1 stores rooms and request budgets. Compare-and-swap updates avoid losing
+Netlify Database (Postgres) stores rooms and request budgets. Compare-and-swap updates avoid losing
 simultaneous choices. Monotonic revisions prevent delayed responses from
 reverting the browser view.
 
-`DEEPSEEK_API_KEY` is a server-only Sites secret. `DEEPSEEK_MODEL` defaults to
+`DEEPSEEK_API_KEY` is a server-only Netlify secret. `DEEPSEEK_MODEL` defaults to
 `deepseek-flash`. Neither value is read from visitors' browsers. Update secrets
-through Sites and redeploy a saved version to apply changes. Never put a key in
+through Netlify and redeploy the app to apply changes. Never put a key in
 this repository, a frontend bundle, a URL, or screenshots.
 
 The service allows 120 AI generations per UTC day, with at most two upstream
@@ -45,6 +50,6 @@ spend monitoring if the game becomes widely shared.
 ## Checks
 
 Frontend: `node --check public/word-sync/app.js`, `pnpm astro check`, `pnpm build`.
-Backend: `node --test tests/game.test.mjs`, `npx tsc --noEmit`, Sites build helper.
+Backend: `node --test tests/game.test.mjs`, `npm run build`, and Postgres-backed HTTP contract tests.
 Cross-browser QA should exercise host creation, guest join, real candidate
 output, secret selection, simultaneous reveal, next round, winning, and reload.
