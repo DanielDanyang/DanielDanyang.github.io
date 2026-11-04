@@ -14,7 +14,9 @@ function saveSession(value) {
   try { value ? localStorage.setItem(STORAGE, JSON.stringify(value)) : localStorage.removeItem(STORAGE); } catch { notice('浏览器未允许保存身份，请保持页面打开。'); }
 }
 async function request(path, body, authenticated = true) {
-  const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 75000);
+  const controller = new AbortController();
+  const timeoutMs = /\/(start|next|retry)$/.test(path) ? 75000 : 12000;
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const r = await fetch(API + path, {method:body === undefined ? 'GET' : 'POST', credentials:'omit', cache:'no-store', signal:controller.signal,
       headers:{...(body === undefined ? {} : {'Content-Type':'application/json'}),...(authenticated && session ? {Authorization:`Bearer ${session.token}`} : {})},
@@ -22,7 +24,16 @@ async function request(path, body, authenticated = true) {
     let data; try { data = await r.json(); } catch { throw new Error('暂时连不上房间，请稍后重试。'); }
     if (!r.ok) { const error = new Error(data.error || '操作没有成功，请重试。'); error.status = r.status; throw error; }
     return data;
+  } catch (error) {
+    if (error.name === 'AbortError') throw new Error('连接超时：当前网络可能无法访问联机服务，请稍后重试。');
+    if (error instanceof TypeError) throw new Error('无法连接联机服务：可能被当前网络或服务平台拦截。');
+    throw error;
   } finally { clearTimeout(timeout); }
+}
+function entryStatus(message, isError = false) {
+  $('entry-status').textContent = message;
+  $('entry-status').classList.toggle('entry-error', isError);
+  show('entry-status', Boolean(message));
 }
 function setMode(value) {
   mode = value;
@@ -135,14 +146,16 @@ $('create-tab').addEventListener('click',()=>setMode('create'));$('join-tab').ad
 $('entry-form').addEventListener('submit',async event=>{
   event.preventDefault();if(busy)return;
   const name=$('nickname').value.trim(),id=$('room-code').value.trim().toUpperCase();
-  if(mode==='join' && !/^[A-HJ-NP-Z2-9]{12}$/.test(id)) {notice('请输入完整的 12 位房间码。');return;}
+  if(!name) { entryStatus('先填一个昵称，再加入房间。', true); $('nickname').focus(); return; }
+  if(mode==='join' && !/^[A-HJ-NP-Z2-9]{12}$/.test(id)) {entryStatus('请输入完整的 12 位房间码。', true); $('room-code').focus(); return;}
+  entryStatus('正在连接房间，请稍等…');
   busy=true;$('enter').disabled=true;$('enter').textContent='正在连接…';
   try {
     const result=await request(mode==='create'?'/create':`/${id}/join`,{name},false);
     saveSession({id:result.room.id,token:result.token});
     try {localStorage.setItem('word-sync:nickname',name);} catch {}
-    history.replaceState(null,'',`${location.pathname}#room=${result.room.id}`);accept(result.room);watch();show('notice',false);
-  } catch(error) {notice(error.name==='AbortError'?'连接超时，请重试。':error.message);}
+    history.replaceState(null,'',`${location.pathname}#room=${result.room.id}`);accept(result.room);watch();show('notice',false);entryStatus('');
+  } catch(error) {entryStatus(error.message, true);}
   finally {busy=false;$('enter').disabled=false;setMode(mode);render();}
 });
 $('shuffle').addEventListener('click',()=>{const p=seedPairs[Math.floor(Math.random()*seedPairs.length)];$('seed-a').value=p[0];$('seed-b').value=p[1];});
