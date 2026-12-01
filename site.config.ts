@@ -8,7 +8,7 @@ export const siteConfig = defineSiteConfig({
   keywords: ["Danyang Chen", "陈丹阳", "pretraining infrastructure", "Qwen", "WeLM", "Tencent WeChat Group"],
   hero: {
     headline: "Working on pretraining infrastructure at Qwen.",
-    subheadline: "I am a fourth-year undergraduate at CUHK-Shenzhen (The Chinese University of Hong Kong, Shenzhen), currently working on pretraining infrastructure at Qwen. Previously, I interned on video generation pretraining infrastructure at Kling AI (June–September 2026) and on pretraining infrastructure at WeLM, Tencent WeChat Group (September–December 2026).",
+    subheadline: "I am a fourth-year undergraduate at CUHK-Shenzhen (The Chinese University of Hong Kong, Shenzhen), currently working on pretraining infrastructure at Qwen. Previously, I interned on video generation pretraining infrastructure at Kling AI and on pretraining infrastructure at WeLM, Tencent WeChat Group.",
     profileImage: "/profile.jpg",
     profileImageWidth: 413,
     profileImageHeight: 531,
