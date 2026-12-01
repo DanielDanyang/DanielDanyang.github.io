@@ -40,7 +40,7 @@ const profileAlt = siteConfig.hero.profileAlt || about.name;
   <div class="homepage-sections pb-2 sm:pb-4">
     {showHero && (
       <div class="relative pt-3 sm:pt-6">
-      <div class="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_13rem] lg:items-start lg:gap-x-14">
+      <div class="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_13rem] lg:items-start lg:gap-x-8">
         <div class="min-w-0 lg:col-start-1 lg:row-start-1">
           <h1 class="max-w-4xl font-heading text-[clamp(1.75rem,5vw,4.5rem)] font-semibold leading-[1] tracking-[-0.035em] text-ink-950 dark:text-paper-50">
             {about.name}{" "}<span lang="zh-CN" class="inline-block text-inherit font-semibold tracking-normal">(陈丹阳)</span>
@@ -74,7 +74,7 @@ const profileAlt = siteConfig.hero.profileAlt || about.name;
           )}
         </div>
 
-        <aside class="w-32 sm:w-40 lg:w-52 lg:absolute lg:right-0 lg:top-0" aria-label="Profile">
+        <aside class="w-32 sm:w-40 lg:w-52 lg:col-start-2 lg:row-start-1 lg:row-span-2" aria-label="Profile">
           <div class="relative w-full shrink-0 overflow-hidden rounded-xl border border-paper-300/90 bg-white/70 p-1.5 shadow-paper dark:border-ink-700 dark:bg-ink-900/70 lg:p-2">
             <Image
               src={about.avatar}
@@ -113,7 +113,7 @@ const profileAlt = siteConfig.hero.profileAlt || about.name;
 
         <section id="about" aria-labelledby="about-heading" class="min-w-0 lg:col-start-1 lg:row-start-2">
           <h2 id="about-heading" class="page-title">About me</h2>
-          <p class="mt-5 max-w-[65ch] text-[1.0625rem] leading-7 text-ink-700 dark:text-paper-300">
+          <p class="mt-5 text-[1.0625rem] leading-7 text-ink-700 dark:text-paper-300">
             {about.bio.split(/(Qwen|WeLM|Kling AI|UCCL)/g).map((part) =>
               part === "UCCL" || part === "Qwen" || part === "WeLM" || part === "Kling AI" ? (
                 <a
@@ -125,7 +125,7 @@ const profileAlt = siteConfig.hero.profileAlt || about.name;
               ) : part
             )}
           </p>
-          <p class="mt-4 max-w-[65ch] text-[1.0625rem] leading-7 text-ink-700 dark:text-paper-300">
+          <p class="mt-4 text-[1.0625rem] leading-7 text-ink-700 dark:text-paper-300">
             During my undergraduate studies, I have been very fortunate to be advised by{" "}
             <a href="https://yangzhou1997.github.io/" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent-700 underline decoration-accent-300 underline-offset-4 dark:text-accent-300 dark:decoration-accent-700">Yang Zhou</a>{" "}and{" "}
             <a href="https://yunmingxiao.github.io/" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent-700 underline decoration-accent-300 underline-offset-4 dark:text-accent-300 dark:decoration-accent-700">Yunming Xiao</a>.
