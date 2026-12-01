@@ -9,9 +9,9 @@ export const siteConfig = defineSiteConfig({
   hero: {
     headline: "Working on pretraining infrastructure at Qwen.",
     subheadline: "I am a fourth-year undergraduate at CUHK-Shenzhen (The Chinese University of Hong Kong, Shenzhen), currently working on pretraining infrastructure at Qwen. Previously, I interned on pretraining infrastructure at Kling AI and Tencent WeChat Group’s WeLM and contributed to UCCL.",
-    profileImage: "/profile.jpg",
-    profileImageWidth: 413,
-    profileImageHeight: 531,
+    profileImage: "/profile-mountain.jpg",
+    profileImageWidth: 1018,
+    profileImageHeight: 1545,
     profileAlt: "Portrait of Danyang Chen",
   },
   affiliations: [{ role: "Undergraduate at", institution: "CUHK-Shenzhen" }],
