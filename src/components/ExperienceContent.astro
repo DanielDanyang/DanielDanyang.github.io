@@ -39,7 +39,7 @@ const service = cv.service ?? [];
         {research.map((entry) => (
           <article id={entry.project === "gpuweaver" ? "publications" : entry.project === "uccl" ? "uccl" : undefined} class:list={["cv-entry scroll-mt-24", entry.project === "gpuweaver" && "cv-publications"]}>
             <div class:list={["cv-row", entry.project === "uccl" && "uccl-heading"]}>
-              <h3 class="section-heading">{entry.project === "uccl" ? <>UCCL<span class="uccl-intro font-sans">: an efficient communication library for GPUs, covering collectives, P2P, and EP</span></> : entry.project === "gpuweaver" ? "Publication" : entry.projectRecord?.data.title ?? entry.organization}</h3>
+              <h3 class="section-heading">{entry.project === "uccl" ? <>UCCL<span class="uccl-intro font-sans">: an efficient communication library for GPUs, covering collectives, P2P, and EP</span></> : entry.project === "gpuweaver" ? "Publications" : entry.projectRecord?.data.title ?? entry.organization}</h3>
               {entry.project === "uccl" && <>
                 <a class="action-link px-0 uccl-github" href="https://github.com/uccl-project/uccl" target="_blank" rel="noopener noreferrer">
                   GitHub
