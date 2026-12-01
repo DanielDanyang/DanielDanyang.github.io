@@ -35,10 +35,10 @@ const profileAlt = siteConfig.hero.profileAlt || about.name;
   description={siteConfig.hero.subheadline}
   schemaType="ProfilePage"
 >
-  <div class:list={["grid items-start gap-8 pb-4", showHero && "lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-10"]}>
+  <div class:list={["academic-home grid items-start gap-8 pb-4", showHero && "lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-x-16"]}>
     {showHero && (
-      <aside class="w-32 sm:w-40 lg:w-52 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto" aria-label="Profile">
-        <div class="relative w-full shrink-0 overflow-hidden rounded-xl border border-paper-300/90 bg-white/70 p-1.5 shadow-paper dark:border-ink-700 dark:bg-ink-900/70 lg:p-2">
+      <aside class="profile-rail lg:w-44 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto" aria-label="Profile">
+        <div class="profile-photo overflow-hidden rounded-lg">
           <Image
             src={about.avatar}
             alt={profileAlt}
@@ -50,7 +50,7 @@ const profileAlt = siteConfig.hero.profileAlt || about.name;
             class="h-auto w-full rounded-lg object-cover"
           />
         </div>
-        <div class="mt-4 flex flex-col items-start gap-1" aria-label="Contact and social links">
+        <div class="profile-links flex flex-col items-start" aria-label="Contact and social links">
           {about.socialLinks.map((link) => {
             const opensNewTab = /^https?:/i.test(link.href);
             return (
@@ -117,5 +117,22 @@ const profileAlt = siteConfig.hero.profileAlt || about.name;
 </Layout>
 
 <style>
-  .homepage-sections { --homepage-section-gap: 3rem; display: grid; gap: var(--homepage-section-gap); }
+  .homepage-sections { --homepage-section-gap: 2rem; display: grid; gap: var(--homepage-section-gap); }
+
+  .academic-home { margin-top: clamp(.5rem, 2vw, 1.75rem); }
+  .profile-photo { width: 100%; }
+  .profile-links { margin-top: .85rem; }
+  .profile-links :global(.action-link) { min-height: 2rem; padding: .2rem 0; font-size: .875rem; font-weight: 500; gap: .55rem; }
+  .academic-home :global(.page-title) { font-family: inherit; font-size: 1.4rem; line-height: 1.3; font-weight: 700; letter-spacing: -.015em; }
+  .academic-home :global(.section-heading), .academic-home :global(.entry-title) { font-family: inherit; font-size: 1.05rem; line-height: 1.45; }
+  .academic-home :global(.cv-heading) { padding-bottom: .45rem; margin-bottom: .95rem; }
+  .academic-home :global(.cv-entry + .cv-entry) { margin-top: 1.1rem; }
+  #about p { margin-top: .75rem; font-size: 1rem; line-height: 1.65; }
+  @media (max-width: 1023px) {
+    .profile-rail { display: flex; align-items: center; gap: 1.25rem; }
+    .profile-photo { width: clamp(6rem, 21vw, 8rem); }
+    .profile-links { margin: 0; }
+  }
+  :global(html:not(.dark) body:has(.academic-home)) { background: white; }
+  :global(html:not(.dark) body:has(.academic-home) .site-header) { background: white; box-shadow: none; }
 </style>
