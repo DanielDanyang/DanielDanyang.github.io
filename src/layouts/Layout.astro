@@ -66,7 +66,7 @@ const publishedTime = publishedAt?.toISOString();
 const modifiedTime = modifiedAt?.toISOString() || publishedTime;
 
 const currentYear = new Date().getFullYear();
-const siteTitle = siteConfig.author || siteConfig.title;
+const siteTitle = siteConfig.title || siteConfig.author;
 const navLinks = siteConfig.navLinks;
 const footerLinks = siteConfig.footer.showProfileLinks ? siteConfig.socialLinks : [];
 const footerOwner = siteConfig.footer.showAuthor ? `${siteConfig.author}. ` : "";
@@ -667,7 +667,7 @@ function isActiveNav(href: string): boolean {
 	            class="group inline-flex min-h-11 min-w-0 items-center rounded-md text-ink-950 no-underline dark:text-paper-50"
             href="/"
           >
-            <span class="truncate font-heading text-2xl font-semibold tracking-[-0.015em]">
+            <span class="font-heading text-[clamp(1.5rem,4vw,2.125rem)] leading-tight font-semibold tracking-[-0.015em]">
               {siteTitle}
             </span>
           </a>
