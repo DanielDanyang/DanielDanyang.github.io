@@ -20,7 +20,6 @@ import duel from "../assets/personal/football-duel.jpg";
 
     <section id="anime" aria-labelledby="anime-heading" class="personal-section">
       <div class="anime-layout">
-        <Image src={anime} alt="An anime illustration from my collection" width={420} format="webp" class="anime-photo" />
         <div>
           <p class="eyebrow">01 / Anime &amp; Beyond</p>
           <h2 id="anime-heading" class="section-heading">Anime &amp; Beyond</h2>
@@ -30,6 +29,7 @@ import duel from "../assets/personal/football-duel.jpg";
           <p class="body-copy mt-3">My favorite animation studio is <strong>Kyoto Animation (KyoAni)</strong>.</p>
           <p class="body-copy mt-3">My favorite music artist is <strong>ZUTOMAYO <span lang="ja">(ずっと真夜中でいいのに。)</span></strong>.</p>
         </div>
+        <Image src={anime} alt="An anime illustration from my collection" width={420} format="webp" class="anime-photo" />
       </div>
     </section>
 
@@ -66,8 +66,8 @@ import duel from "../assets/personal/football-duel.jpg";
   .personal-motto em { font-synthesis: style; }
   .personal-section { border-top: 1px solid #d9d5c9; padding-top: 2rem; scroll-margin-top: 6rem; }
   :global(.dark) .personal-section { border-color: #434844; }
-  .anime-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); gap: 3rem; align-items: center; }
-  .anime-photo { width: 100%; max-width: 360px; height: auto; border-radius: 1rem; }
+  .anime-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .85fr); gap: 3rem; align-items: center; }
+  .anime-photo { justify-self: end; width: 100%; max-width: 360px; height: auto; border-radius: 1rem; }
   .football-intro { display: grid; gap: .5rem; margin-top: 1rem; max-width: 72ch; }
   .football-intro p { margin: 0; text-wrap: pretty; }
   .football-gallery { display: grid; grid-template-columns: 1.08fr 1fr; gap: 1rem; margin-top: 1.75rem; }
