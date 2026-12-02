@@ -1,6 +1,6 @@
 ---
 import { china } from "@esmjs/geo";
-import { geoCentroid, geoMercator, geoNaturalEarth1, geoPath } from "d3-geo";
+import { geoCentroid, geoMercator, geoNaturalEarth1, geoNaturalEarth1Raw, geoProjection, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import type { Topology, GeometryCollection } from "topojson-specification";
@@ -27,8 +27,13 @@ const chinaPath = geoPath(geoMercator().fitExtent([[20, 20], [900, 540]], provin
 const topology = worldTopology as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
 const countries = feature(topology, topology.objects.countries).features.filter((f) => f.properties?.name !== "Antarctica");
 const worldCollection: FeatureCollection = { type: "FeatureCollection", features: countries };
-const worldProjection = geoNaturalEarth1().rotate([-105, 0]).fitExtent([[15, 20], [905, 520]], worldCollection);
+const worldProjection = geoNaturalEarth1().rotate([-150, 0]).fitExtent([[15, 20], [905, 520]], worldCollection);
 const worldPath = geoPath(worldProjection);
+// The Atlantic seam crosses Greenland. Draw it on the American side using
+// the same projection formula, with clipping moved outside North America.
+const greenlandPath = geoPath(geoProjection((lambda, phi) =>
+  geoNaturalEarth1Raw(lambda + 2 * Math.PI / 3, phi)
+).rotate([90, 0]).center([-120, 0]).scale(worldProjection.scale()).translate(worldProjection.translate()));
 // Singapore needs a marker to stay visible at this scale.
 const singapore = countries.find((f) => String(f.id) === "702")!;
 const singaporePoint = worldProjection(geoCentroid(singapore))!;
@@ -67,7 +72,7 @@ const countryCount = new Set(countries.filter((f) => String(f.id) !== "156" && c
         const visited = countryVisits.has(code);
         const count = countryVisitCounts[code];
         const visitStatus = visited ? (count ? `Visited ${count} ${count === 1 ? "time" : "times"}` : "Visited") : "Not visited yet";
-        return <path d={worldPath(f) ?? ""} class:list={["map-region", { visited }]} tabindex="0" role="img" aria-label={`${name}: ${visitStatus}`} data-region-name={name} data-region-visited={String(visited)} data-region-status={visitStatus}><title>{count ? `${name} (${visitStatus})` : name}</title></path>;
+        return <path d={(code === "304" ? greenlandPath(f) : worldPath(f)) ?? ""} class:list={["map-region", { visited }]} tabindex="0" role="img" aria-label={`${name}: ${visitStatus}`} data-region-name={name} data-region-visited={String(visited)} data-region-status={visitStatus}><title>{count ? `${name} (${visitStatus})` : name}</title></path>;
       })}
       <circle cx={singaporePoint[0]} cy={singaporePoint[1]} r="4" class:list={["map-region", { visited: countryVisits.has("702") }]} tabindex="0" role="img" aria-label={`Singapore: ${countryVisits.has("702") ? "Visited" : "Not visited yet"}`} data-region-name="Singapore" data-region-visited={String(countryVisits.has("702"))}><title>Singapore</title></circle>
     </svg>
