@@ -21,6 +21,7 @@ export const siteConfig = defineSiteConfig({
     { label: "Email", href: "mailto:danyangchen@link.cuhk.edu.cn", icon: "i-mdi:email-outline" },
     { label: "Google Scholar", href: "https://scholar.google.com/citations?user=0W3MJCUAAAAJ&hl=en", icon: "i-academicons:google-scholar" },
     { label: "Zhihu", href: "https://www.zhihu.com/people/daniel-87-41-57", icon: "i-mdi:link-variant" },
+    { label: "WeChat", href: "/wechat-qr.png", icon: "i-mdi:wechat" },
   ],
   navLinks: [
     { href: "/", label: "Home" },
