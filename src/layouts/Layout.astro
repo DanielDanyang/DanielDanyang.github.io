@@ -66,7 +66,6 @@ const publishedTime = publishedAt?.toISOString();
 const modifiedTime = modifiedAt?.toISOString() || publishedTime;
 
 const currentYear = new Date().getFullYear();
-const showHeaderName = !/^\/personal\/?$/.test(currentPath);
 const siteTitle = siteConfig.title || siteConfig.author;
 const navLinks = siteConfig.navLinks;
 const footerLinks = siteConfig.footer.showProfileLinks ? siteConfig.socialLinks : [];
@@ -665,8 +664,7 @@ function isActiveNav(href: string): boolean {
       <header
         class="site-header liquid-glass-bar sticky top-0 z-40 -mx-4 mb-5 border-b px-4 sm:-mx-6 sm:px-6 md:-mx-8 md:px-8"
       >
-        <div class:list={["relative flex min-h-16 items-center gap-4 py-1.5", showHeaderName ? "justify-between" : "justify-end"]}>
-          {showHeaderName && (
+        <div class="relative flex min-h-16 items-center justify-between gap-4 py-1.5">
           <a
             data-site-title
 	            class="group inline-flex min-h-11 min-w-0 items-center rounded-md text-ink-950 no-underline dark:text-paper-50"
@@ -676,7 +674,6 @@ function isActiveNav(href: string): boolean {
               {siteTitle}
             </span>
           </a>
-          )}
 
           <!-- Desktop navigation and actions -->
 	          <div class="desktop-nav-shell hidden lg:flex">
