@@ -646,6 +646,8 @@ function isActiveNav(href: string): boolean {
           animation-duration: 0.01ms !important;
         }
       }
+    html:not(.dark) body:has(.academic-home, .personal-page) { background: white; }
+      html:not(.dark) body:has(.academic-home, .personal-page) .site-header { background: white; box-shadow: none; }
     </style>
   </head>
   <body

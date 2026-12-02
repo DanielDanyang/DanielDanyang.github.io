@@ -27,7 +27,7 @@ const chinaPath = geoPath(geoMercator().fitExtent([[20, 20], [900, 540]], provin
 const topology = worldTopology as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
 const countries = feature(topology, topology.objects.countries).features.filter((f) => f.properties?.name !== "Antarctica");
 const worldCollection: FeatureCollection = { type: "FeatureCollection", features: countries };
-const worldProjection = geoNaturalEarth1().fitExtent([[15, 20], [905, 520]], worldCollection);
+const worldProjection = geoNaturalEarth1().rotate([-105, 0]).fitExtent([[15, 20], [905, 520]], worldCollection);
 const worldPath = geoPath(worldProjection);
 // Singapore needs a marker to stay visible at this scale.
 const singapore = countries.find((f) => String(f.id) === "702")!;
@@ -77,36 +77,36 @@ const countryCount = new Set(countries.filter((f) => String(f.id) !== "156" && c
 </div>
 
 <style>
-  .travel-map { margin-top: 1.5rem; padding: 1.25rem; border: 1px solid #d9d5c9; border-radius: 1rem; background: #f1f4f0; }
+  .travel-map { margin-top: 1.5rem; padding: 1.25rem; border: 1px solid #d9d5c9; border-radius: 1rem; background: #f6f8f9; }
   .map-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-  .map-tabs { display: flex; gap: .35rem; padding: .25rem; border-radius: .6rem; background: #e2e7df; }
-  .map-tabs button { padding: .6rem .9rem; border-radius: .4rem; color: #33483c; font-weight: 600; cursor: pointer; min-height: 44px; }
+  .map-tabs { display: flex; gap: .35rem; padding: .25rem; border-radius: .6rem; background: #e5ebee; }
+  .map-tabs button { padding: .6rem .9rem; border-radius: .4rem; color: #305565; font-weight: 600; cursor: pointer; min-height: 44px; }
   .map-tabs button span { margin-left: .3rem; font-weight: 400; font-size: .8rem; }
-  .map-tabs button[aria-selected="true"] { background: #fffdf8; box-shadow: 0 1px 4px #26372a15; }
-  .map-tabs button:focus-visible { outline: 2px solid #426653; outline-offset: 2px; }
-  .map-legend { display: flex; align-items: center; gap: .5rem; color: #667267; font-size: .75rem; }
-  .legend-dot { width: .65rem; height: .65rem; border-radius: 50%; background: #d5ded2; }
-  .legend-dot.visited-dot { background: #3b6a54; }
-  .map-caption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.75rem; font-size: .8125rem; color: #677368; }
-  .map-caption span:first-child { font-weight: 600; color: #33483c; }
+  .map-tabs button[aria-selected="true"] { background: #ffffff; box-shadow: 0 1px 4px #26372a15; }
+  .map-tabs button:focus-visible { outline: 2px solid #426b80; outline-offset: 2px; }
+  .map-legend { display: flex; align-items: center; gap: .5rem; color: #64717a; font-size: .75rem; }
+  .legend-dot { width: .65rem; height: .65rem; border-radius: 50%; background: #d4dde2; }
+  .legend-dot.visited-dot { background: #305c70; }
+  .map-caption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.75rem; font-size: .8125rem; color: #64717a; }
+  .map-caption span:first-child { font-weight: 600; color: #305565; }
   .map-svg { width: 100%; height: auto; display: block; max-height: 520px; }
-  .map-region { fill: #d5ded2; stroke: #fffdf8; stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill .15s; }
-  .map-region.visited { fill: #3b6a54; }
-  .map-region:hover, .map-region:focus-visible { fill: #a4b9a4; stroke: #3b6a54; stroke-width: 1.5; outline: none; }
-  .map-region.visited:hover, .map-region.visited:focus-visible { fill: #254c3a; }
-  .map-status { margin: .5rem 0 0; min-height: 1.5rem; font-size: .8125rem; color: #536456; }
-  .map-credits { margin-top: 1rem; font-size: .7rem; color: #7c847c; }
+  .map-region { fill: #d4dde2; stroke: #ffffff; stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill .15s; }
+  .map-region.visited { fill: #305c70; }
+  .map-region:hover, .map-region:focus-visible { fill: #a6bcc7; stroke: #305c70; stroke-width: 1.5; outline: none; }
+  .map-region.visited:hover, .map-region.visited:focus-visible { fill: #204657; }
+  .map-status { margin: .5rem 0 0; min-height: 1.5rem; font-size: .8125rem; color: #52636d; }
+  .map-credits { margin-top: 1rem; font-size: .7rem; color: #697781; }
   .map-credits summary { cursor: pointer; }
   .map-credits p { margin-top: .5rem; }
   .map-credits a { text-decoration: underline; }
   [hidden] { display: none !important; }
-  :global(.dark) .travel-map { background: #202b25; border-color: #434844; }
-  :global(.dark) .map-tabs { background: #303d34; }
-  :global(.dark) .map-tabs button, :global(.dark) .map-caption span:first-child { color: #dde8da; }
-  :global(.dark) .map-tabs button[aria-selected="true"] { background: #465a4b; }
-  :global(.dark) .map-region { fill: #526454; stroke: #202b25; }
-  :global(.dark) .map-region.visited { fill: #94bb95; }
-  :global(.dark) .map-status, :global(.dark) .map-caption, :global(.dark) .map-legend { color: #b4c1b4; }
+  :global(.dark) .travel-map { background: #212a30; border-color: #434844; }
+  :global(.dark) .map-tabs { background: #303c45; }
+  :global(.dark) .map-tabs button, :global(.dark) .map-caption span:first-child { color: #e0e8ed; }
+  :global(.dark) .map-tabs button[aria-selected="true"] { background: #455968; }
+  :global(.dark) .map-region { fill: #526371; stroke: #212a30; }
+  :global(.dark) .map-region.visited { fill: #99becf; }
+  :global(.dark) .map-status, :global(.dark) .map-caption, :global(.dark) .map-legend { color: #bdcbd2; }
   @media(max-width: 639px) { .travel-map { padding: 1rem .75rem; } .map-caption { font-size: .7rem; } .map-tabs button span { display: none; } }
 </style>
 
