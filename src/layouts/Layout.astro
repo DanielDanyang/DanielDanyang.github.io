@@ -664,7 +664,7 @@ function isActiveNav(href: string): boolean {
       <header
         class="site-header liquid-glass-bar sticky top-0 z-40 -mx-4 mb-5 border-b px-4 sm:-mx-6 sm:px-6 md:-mx-8 md:px-8"
       >
-        <div class="relative flex min-h-16 items-center justify-between gap-4 py-1.5">
+        <div class="relative flex min-h-16 flex-wrap items-center justify-between gap-x-2 gap-y-0 py-1.5">
           <a
             data-site-title data-astro-reload
 	            class="group inline-flex min-h-11 min-w-0 items-center rounded-md text-ink-950 no-underline dark:text-paper-50"
@@ -676,7 +676,7 @@ function isActiveNav(href: string): boolean {
           </a>
 
           <!-- Desktop navigation and actions -->
-	          <div class="desktop-nav-shell hidden lg:flex">
+	          <div class="desktop-nav-shell flex">
             <nav aria-label="Primary navigation">
 	              <ul class="m-0 flex list-none items-center gap-1 p-0">
                 {
@@ -684,7 +684,7 @@ function isActiveNav(href: string): boolean {
                     <li>
                       <a
                         class:list={[
-	                          "desktop-nav-link inline-flex min-h-11 items-center px-2.5 text-sm font-bold no-underline transition-colors duration-150",
+	                          "desktop-nav-link inline-flex min-h-11 items-center px-1.5 sm:px-2.5 text-sm font-bold no-underline transition-colors duration-150",
                           isActiveNav(link.href)
 	                            ? "text-accent-900 dark:text-accent-100"
 	                            : "text-ink-600 hover:text-ink-950 dark:text-paper-400 dark:hover:text-paper-100",
@@ -715,72 +715,6 @@ function isActiveNav(href: string): boolean {
             </button>
           </div>
 
-          <!-- Mobile menu button -->
-	          <button
-            type="button"
-            id="mobile-menu-toggle"
-	            class="icon-button z-50 lg:hidden"
-            aria-label="Open navigation menu"
-            aria-controls="mobile-menu"
-            aria-expanded="false"
-          >
-            <span class="sr-only">Toggle menu</span>
-            <span
-              id="icon-menu"
-              class="i-ph-list-bold text-xl transition-transform duration-200"
-              aria-hidden="true"></span>
-            <span
-              id="icon-close"
-              class="i-ph-x-bold hidden text-xl transition-transform duration-200"
-              aria-hidden="true"></span>
-          </button>
-
-          <!-- Mobile dropdown menu -->
-          <div
-            id="mobile-menu"
-            hidden
-            class="glass-popover invisible absolute inset-x-0 top-full z-40 mt-2 max-h-[calc(100dvh-5rem)] w-auto max-w-none origin-top scale-95 overflow-y-auto overscroll-contain rounded-xl p-2 opacity-0 transition-[opacity,transform,visibility] duration-200 sm:left-auto sm:w-64 sm:max-w-[calc(100vw-2rem)] sm:origin-top-right lg:hidden"
-          >
-            <nav aria-label="Mobile navigation">
-              <ul class="m-0 flex list-none flex-col gap-1 p-0">
-                {
-                  navLinks.map((link) => (
-                    <li>
-                      <a
-                        class:list={[
-                          "glass-nav-link flex min-h-11 items-center rounded-[0.625rem] border border-transparent px-3 text-sm font-bold no-underline transition-colors",
-                          isActiveNav(link.href)
-                            ? "glass-active text-accent-900 dark:text-accent-100"
-                            : "text-ink-700 hover:bg-accent-50/75 hover:text-ink-950 dark:text-paper-300 dark:hover:bg-accent-900/35 dark:hover:text-paper-50",
-                        ]}
-                        data-astro-reload
-                        href={link.href}
-                        aria-current={isActiveNav(link.href) ? "page" : undefined}
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))
-                }
-              </ul>
-            </nav>
-            <div class="mt-2 border-t border-paper-300 pt-2 dark:border-ink-700">
-              <button
-                type="button"
-                data-theme-toggle
-                class="glass-control theme-menu-button flex min-h-11 w-full cursor-pointer items-center gap-2 text-left text-sm font-bold text-ink-700 transition-colors dark:text-paper-300"
-                aria-label="Switch to dark mode"
-                title="Switch to dark mode"
-              >
-                <span data-theme-label class="whitespace-nowrap">Dark mode</span>
-                <span class="theme-switch-visual" aria-hidden="true">
-                  <span class="theme-switch-thumb"></span>
-                  <span class="theme-switch-icon theme-switch-icon-sun i-ph-sun"></span>
-                  <span class="theme-switch-icon theme-switch-icon-moon i-ph-moon"></span>
-                </span>
-              </button>
-            </div>
-          </div>
         </div>
       </header>
 
