@@ -109,8 +109,6 @@
     form.action = endpoint;
     document.getElementById('response-id').value = crypto.randomUUID();
     button.disabled = false;
-  } else {
-    status.textContent = '这是问卷预览，当前尚未开放提交。';
   }
   form.addEventListener('change', (event) => {
     if (event.target.name !== 'checks' || !event.target.checked) return;
