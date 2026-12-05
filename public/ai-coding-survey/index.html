@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI 编程助手使用调查</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.6 system-ui, sans-serif; color: #172b2e; background: #edf5f2; accent-color: #126052; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 44rem; margin: auto; padding: 2rem 1rem 3rem; }
+  h1 { margin: .25rem 0 .5rem; font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.25; }
+  header { padding-bottom: .5rem; }
+  .meta { color: #126052; font-weight: 650; }
+  fieldset { background: white; border: 1px solid #c5dbd4; border-radius: .8rem; margin: 1.15rem 0; padding: .75rem 1rem 1rem; min-width: 0; }
+  legend { padding: 0 .25rem; font-weight: 700; }
+  label { display: block; padding: .3rem 0; cursor: pointer; }
+  input { margin-right: .45rem; }
+  select, button { font: inherit; padding: .55rem .75rem; border-radius: .5rem; }
+  select { width: 100%; border: 1px solid #799990; background: white; color: inherit; margin-top: .15rem; }
+  .scenario { margin: .7rem 0; }
+  button { background: #126052; color: white; border: 0; font-weight: 700; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: default; }
+  [role=status] { color: #71350d; }
+</style>
+<main>
+  <header>
+    <div class="meta">课程研究 · 约 3 分钟</div>
+    <h1>AI 编程助手使用调查</h1>
+    <p>本研究了解使用者怎样信任和检查 AI 生成的代码。参与完全自愿。问卷只面向年满 18 岁、过去三个月用过 AI 辅助编程的计算机本科生、学术研究者和工业界工程师。问卷不收集姓名、单位、联系方式或源代码，结果仅用于课程研究。</p>
+  </header>
+  <form id="survey" method="post">
+    <label><input type="checkbox" name="consent" value="yes" required>我符合参与条件，自愿参加本研究。</label>
+    <fieldset><legend>1. 您目前的主要身份是？</legend>
+      <label><input type="radio" name="role" value="student" required>计算机相关专业本科生</label>
+      <label><input type="radio" name="role" value="researcher">平时需要编程的学术研究者（含研究生）</label>
+      <label><input type="radio" name="role" value="engineer">从事软件开发或 AI 工程的工业界工程师</label>
+    </fieldset>
+    <fieldset><legend>2. 您有多久的编程经验？</legend>
+      <label><input type="radio" name="experience" value="under1" required>不到 1 年</label>
+      <label><input type="radio" name="experience" value="1to3">1 年至不足 3 年</label>
+      <label><input type="radio" name="experience" value="3to5">3 年至不足 5 年</label>
+      <label><input type="radio" name="experience" value="5plus">5 年及以上</label>
+    </fieldset>
+    <fieldset><legend>3. 过去一个月，您多常用 AI 辅助编程？</legend>
+      <label><input type="radio" name="frequency" value="none" required>没用过</label>
+      <label><input type="radio" name="frequency" value="monthly">用过，但少于每周一次</label>
+      <label><input type="radio" name="frequency" value="weekly">每周一次或几次</label>
+      <label><input type="radio" name="frequency" value="daily">几乎每天或每天</label>
+    </fieldset>
+    <fieldset><legend>4. 您主要使用哪些 AI 编程工具？（可多选）</legend>
+      <label><input type="checkbox" name="tools" value="codex_claude">Codex 或 Claude Code</label>
+      <label><input type="checkbox" name="tools" value="deepseek_glm_kimi_qwen">DeepSeek、GLM、Kimi 或 Qwen</label>
+      <label><input type="checkbox" name="tools" value="other">其他</label>
+    </fieldset>
+    <fieldset><legend>5. 总体来说，您对 AI 生成的代码有多大信心？</legend>
+      <select name="trust" aria-label="总体信心" required><option value="">请选择</option><option value="1">1 · 完全没信心</option><option value="2">2 · 信心较低</option><option value="3">3 · 一般</option><option value="4">4 · 比较有信心</option><option value="5">5 · 非常有信心</option><option value="unsure">无法判断</option></select>
+    </fieldset>
+    <fieldset><legend>6. 采用 AI 生成的代码前，您通常做哪些检查？（可多选）</legend>
+      <label><input type="checkbox" name="checks" value="read">阅读代码，检查逻辑</label>
+      <label><input type="checkbox" name="checks" value="run">运行代码或运行测试</label>
+      <label><input type="checkbox" name="checks" value="docs">核对文档或已知结果</label>
+      <label><input type="checkbox" name="checks" value="review">请他人复核</label>
+      <label><input type="checkbox" name="checks" value="other">其他检查</label>
+      <label><input type="checkbox" name="checks" value="none">通常不检查（单独选择）</label>
+      <label><input type="checkbox" name="checks" value="na">过去三个月没有采用过 AI 生成的代码（单独选择）</label>
+    </fieldset>
+    <fieldset><legend>7. 采用代码前，哪项证据通常最能增加您的信心？</legend>
+      <select name="evidence" aria-label="最有说服力的证据" required><option value="">请选择</option><option value="read">我读懂了代码逻辑</option><option value="test">代码通过了人工独立设计的测试</option><option value="expected">代码输出与已知结果一致</option><option value="review">另一位人类开发者复核过代码</option><option value="depends">取决于任务／无法选出一项</option></select>
+    </fieldset>
+    <fieldset><legend>8. 在以下每种情况下，您多愿意直接采用代码？</legend>
+      <p>假设 AI 生成了一段读取 CSV 文件并计算汇总结果的脚本。「通过测试」指通过了由人独立设计的测试，涵盖常见输入和边界情况。「直接采用」指根据现有信息采用，不再额外检查。</p>
+      <div id="scenarios"></div>
+    </fieldset>
+    <input type="hidden" name="response_id" id="response-id">
+    <p id="status" role="status" tabindex="-1"></p>
+    <button type="submit" disabled>提交问卷</button>
+  </form>
+</main>
+<script src="config.js"></script>
+<script>
+  const form = document.getElementById('survey');
+  const status = document.getElementById('status');
+  const button = form.querySelector('button');
+  const scenarios = [
+    ['a', '个人练习，尚未测试'], ['b', '个人练习，已通过测试'],
+    ['c', '结果影响团队的重要决定，尚未测试'], ['d', '结果影响团队的重要决定，已通过测试']
+  ];
+  const ratings = [['', '请选择'], ['1', '1 · 非常不愿意'], ['2', '2 · 比较不愿意'], ['3', '3 · 中立'], ['4', '4 · 比较愿意'], ['5', '5 · 非常愿意'], ['unsure', '无法判断']];
+  const orderedScenarios = scenarios.slice();
+  for (let index = orderedScenarios.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [orderedScenarios[index], orderedScenarios[other]] = [orderedScenarios[other], orderedScenarios[index]];
+  }
+  for (const [code, description] of orderedScenarios) {
+    const label = document.createElement('label');
+    label.className = 'scenario';
+    label.textContent = description;
+    const select = document.createElement('select');
+    select.name = `scenario_${code}`;
+    select.required = true;
+    for (const [value, title] of ratings) select.add(new Option(title, value));
+    label.append(select);
+    document.getElementById('scenarios').append(label);
+  }
+  const endpoint = window.SURVEY_ENDPOINT || '';
+  const ready = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint);
+  if (ready) {
+    form.action = endpoint;
+    document.getElementById('response-id').value = crypto.randomUUID();
+    button.disabled = false;
+  } else {
+    status.textContent = '这是问卷预览，当前尚未开放提交。';
+  }
+  form.addEventListener('change', (event) => {
+    if (event.target.name !== 'checks' || !event.target.checked) return;
+    const exclusive = ['none', 'na'];
+    for (const field of form.elements.checks) {
+      if (field !== event.target && (exclusive.includes(field.value) || exclusive.includes(event.target.value))) field.checked = false;
+    }
+  });
+  form.addEventListener('submit', (event) => {
+    if (!ready) {
+      event.preventDefault();
+      return;
+    }
+    const data = new FormData(form);
+    for (const [name, message] of [['tools', '请至少选择一种工具。'], ['checks', '请选择您的检查方式。']]) {
+      if (!data.has(name)) {
+        event.preventDefault();
+        status.textContent = message;
+        form.querySelector(`[name="${name}"]`).focus();
+        return;
+      }
+    }
+    status.textContent = '';
+    button.disabled = true;
+  });
+  window.addEventListener('pageshow', () => { button.disabled = !ready; });
+</script>
+</html>
