@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026 年 AI 编程助手使用体验调查</title>
+<style>*{box-sizing:border-box}body{background:#eff6f3;color:#173c34;font:16px/1.55 system-ui,sans-serif;margin:auto;max-width:46rem;padding:1rem}h1{font-size:1.8rem}fieldset{background:white;border:1px solid #b4cfc4;border-radius:.7rem;margin:1.4rem 0;padding:.85rem 1rem}legend{font-weight:700}label{display:block;margin:.5rem 0}select{display:block;width:100%;padding:.6rem;font:inherit}button{font:inherit;padding:.6rem 1rem}</style>
+<h1>2026 年 AI 编程助手使用体验调查</h1><p>请分别回想 <strong>2026 年 1 月</strong>和<strong>2026 年 11 月</strong>。可以借助当时的作业、实验或项目回忆。即使某个月没用过，也欢迎填写。预计 3–4 分钟。</p>
+<p>参与自愿，问卷用于课程研究，不收集姓名、单位、联系方式或代码。</p>
+<form method="post" id="survey"><label><input type="checkbox" name="consent" value="yes" required>我已满 18 岁，属于下列三类人群之一，并自愿参与。</label><div id="items"></div><button id="submit" disabled>提交答卷</button></form>
+<script>
+const monthLabels=['2026 年 1 月','2026 年 11 月'];
+const scale=['1 · 完全没信心','2 · 信心较低','3 · 中等','4 · 比较有信心','5 · 非常有信心','当月没用过','无法判断或记不清'];
+const tools=['Codex 或 Claude Code','DeepSeek、GLM、Kimi 或 Qwen','其他','当月没用过','记不清'];
+const usage=['0 天','1–3 天','4–10 天','11 天及以上','记不清'];
+const checks=['从不','偶尔','约半数情况下','多数情况下','每次','当月没有采用过这类代码','记不清'];
+const trust='假设要让 AI 写一段读取表格并计算平均值的短程序。按您当时的使用经验，您对它第一次给出的代码能正确完成任务有多大信心？';
+const items=[
+ ['1. 您目前的主要身份是？',[['role','',['计算机相关专业本科生','日常编程的学术研究者（含研究生）','工业界软件或 AI 工程师']]]],
+ ['2. 您在这两个月各有多少天用 AI 辅助编程？',[['use_jan',monthLabels[0],usage],['use_nov',monthLabels[1],usage]]],
+ ['3. 您当月主要使用哪些工具？（每个月可多选）',[['tools_jan',monthLabels[0],tools,true],['tools_nov',monthLabels[1],tools,true]]],
+ ['4. 请回想 2026 年 1 月。'+trust,[['trust_jan','',scale]]],
+ ['5. 请回想 2026 年 11 月。'+trust,[['trust_nov','',scale]]],
+ ['6. 在采用 AI 写的短程序之前，您多常用一个已知答案的例子检查输出？',[['check_jan',monthLabels[0],checks],['check_nov',monthLabels[1],checks]]],
+ ['7. 哪些经历影响了您这两个时期对 AI 代码的判断？（可多选）',[['influence','',['代码给出了预期结果','发现代码有错','换了工具或模型','自己更熟悉工具或验证方法','任务类型或责任变了','其他经历','没有明显影响或无法判断'],true]]],
+ ['8. 您对自己回忆 1 月使用体验的准确程度有多大把握？',[['recall','',['很有把握','比较有把握','把握较小','基本记不清','1 月没用过']]]]
+];
+for(const [title,parts] of items){const group=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=title;group.append(legend);for(const [name,label,choices,multi] of parts){if(multi){const head=document.createElement('strong');head.textContent=label;group.append(head);for(const choice of choices){const row=document.createElement('label');const input=document.createElement('input');input.type='checkbox';input.name=name;input.value=choice;row.append(input,' '+choice);group.append(row);}}else{const row=document.createElement('label');row.textContent=label;const select=document.createElement('select');select.name=name;select.setAttribute('aria-label',label||title);select.add(new Option('请选择',''));for(const choice of choices)select.add(new Option(choice,choice));row.append(select);group.append(row);}}document.getElementById('items').append(group);}
+const form=document.getElementById('survey');
+const exclusive=value=>['当月没用过','记不清','没有明显影响或无法判断'].includes(value);
+form.onchange=event=>{const box=event.target;if(box.type==='checkbox'&&box.checked&&box.name!=='consent'){for(const peer of form.elements[box.name])if(peer!==box&&(exclusive(box.value)||exclusive(peer.value)))peer.checked=false;}for(const month of ['jan','nov']){const rating=form.elements['trust_'+month];if(form.elements['use_'+month].value==='0 天'){rating.value='当月没用过';rating.dataset.skipped='yes';}else if(rating.dataset.skipped){rating.value='';delete rating.dataset.skipped;}}};
+</script></html>
