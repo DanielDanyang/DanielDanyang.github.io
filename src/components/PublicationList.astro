@@ -44,6 +44,7 @@ const { papers } = Astro.props;
             {paper.venue && <span class="font-semibold text-accent-800 dark:text-accent-200">{paper.venue}</span>}
             {paper.venue && paper.year && <span class="text-ink-400 dark:text-paper-500" aria-hidden="true">/</span>}
             {paper.year && <time datetime={String(paper.year)} class="tabular-nums font-mono text-ink-600 dark:text-paper-300">{paper.year}</time>}
+            {paper.note && <strong class="text-accent-800 dark:text-accent-200">{paper.note}</strong>}
             {paper.category && <span class="scholarly-pill ml-1">{paper.category}</span>}
           </div>
         </div>

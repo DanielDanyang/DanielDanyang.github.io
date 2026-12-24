@@ -11,6 +11,9 @@ profile:
     value: danyangchen@link.cuhk.edu.cn
 
 experience:
+  - role: Pretraining Infrastructure
+    organization: Qwen
+    period: Dec 2026 – Present
   - role: WeLM Pretraining Infrastructure Intern
     organization: Tencent WeChat Group
     period: Sep – Dec 2026

@@ -21,6 +21,7 @@ export interface BibEntry {
 	pages?: string;
 	abstract?: string;
 	category: string;
+	note?: string;
 	keywords: string[];
 }
 
@@ -259,6 +260,7 @@ export function parseBibtex(raw: string): BibEntry[] {
 			rawBibtex: [...definitions, source].join('\n'),
 			year,
 			venue: text('journal') ?? text('booktitle'),
+			note: text('note'),
 			url: text('url'),
 			doi: text('doi'),
 			volume: text('volume'),
