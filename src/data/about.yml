@@ -2,7 +2,7 @@ profile:
   - label: Name
     value: Danyang Chen (陈丹阳)
   - label: Current Role
-    value: Pretraining Infrastructure, Qwen
+    value: Qwen Pretraining Infrastructure, Alibaba Token Foundry
   - label: Focus
     value: Pretraining infrastructure
   - label: Undergraduate Advisers
@@ -11,8 +11,8 @@ profile:
     value: danyangchen@link.cuhk.edu.cn
 
 experience:
-  - role: Pretraining Infrastructure
-    organization: Qwen
+  - role: Qwen Pretraining Infrastructure
+    organization: Alibaba Token Foundry
     period: Dec 2026 – Present
   - role: WeLM Pretraining Infrastructure Intern
     organization: Tencent WeChat Group
